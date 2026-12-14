@@ -3317,9 +3317,13 @@ mod owner_finsafe_tests {
             .parent()
             .expect("workspace")
             .to_path_buf();
+        let target = std::env::var_os("CARGO_TARGET_DIR")
+            .map(|dir| workspace.join(dir))
+            .unwrap_or_else(|| workspace.join("target"));
+        let profile = std::env::var("PROFILE").unwrap_or_else(|_| "debug".into());
         let candidates = [
             std::env::var_os("CARGO_BIN_EXE_finsafe_fake").map(PathBuf::from),
-            Some(workspace.join("target/debug/finsafe_fake")),
+            Some(target.join(profile).join("finsafe_fake")),
         ];
         for c in candidates.into_iter().flatten() {
             if c.is_file() {
