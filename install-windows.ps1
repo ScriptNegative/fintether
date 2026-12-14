@@ -9,15 +9,15 @@
   and runs install.ps1 from the bundle (installs to %LOCALAPPDATA%\FinTether\bin).
 
   Pin a release (recommended):
-    $env:FINTETHER_VERSION = '0.3.0'
+    $env:FINTETHER_VERSION = '0.4.0'
     pwsh -NoProfile -File install-windows.ps1
 
   Or from a tagged script URL:
-    pwsh -NoProfile -File https://raw.githubusercontent.com/finogeeks/fintether/v0.3.0/install-windows.ps1
+    pwsh -NoProfile -File https://raw.githubusercontent.com/finogeeks/fintether/v0.4.0/install-windows.ps1
 
 .EXAMPLE
   .\install-windows.ps1
-  .\install-windows.ps1 -Version 0.3.0
+  .\install-windows.ps1 -Version 0.4.0
 #>
 [CmdletBinding()]
 param(
