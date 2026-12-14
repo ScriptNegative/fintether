@@ -806,7 +806,10 @@ async fn install_connect_call_approve_cancel_and_revoke_with_real_binaries() -> 
         );
         let device_log = std::fs::read_to_string(world.data.join("standard-audit/events.jsonl"))?;
         assert!(!device_log.contains("still-here"));
-        assert!(!device_log.contains("4713"));
+        // The command text, not the bare digits: duration_ms and ids can contain 4713.
+        assert!(!device_log.contains("sleep 4711"));
+        assert!(!device_log.contains("sleep 4712"));
+        assert!(!device_log.contains("sleep 4713"));
 
         let gateway_log = world.gateway.owner_audit()?;
         let records = audit_records(&gateway_log)?;
